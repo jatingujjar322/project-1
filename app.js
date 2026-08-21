@@ -38,6 +38,9 @@ main()
 async function main() {
     await mongoose.connect(dburl);
 }
+app.get("/", (req, res) => {
+    res.redirect("/listings");
+});
 
 app.set("view engine", "ejs");
 app.set("views", path.join(__dirname, "views"));
